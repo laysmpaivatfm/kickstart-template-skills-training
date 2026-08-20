@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kickstart Templates with Claude</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #0f1117;
+    --card: #181b24;
+    --text: #f2f4f8;
+    --muted: #9aa3b2;
+    --accent: #ffd60a;
+    --green: #3ddc84;
+    --mono: "SF Mono", "Fira Code", Menlo, Consolas, monospace;
+  }
+  html, body { height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    overflow: hidden;
+  }
+  .slide {
+    display: none;
+    height: 100vh;
+    padding: 5vh 7vw;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .slide.active { display: flex; }
+  h1 { font-size: clamp(2.2rem, 5.5vw, 4.2rem); line-height: 1.1; margin-bottom: 1.2rem; }
+  h2 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); margin-bottom: 1.6rem; }
+  h2 .step { color: var(--accent); }
+  p.big { font-size: clamp(1.05rem, 2vw, 1.4rem); color: var(--muted); max-width: 46ch; line-height: 1.5; }
+  ul { list-style: none; }
+  li { font-size: clamp(1rem, 1.8vw, 1.3rem); line-height: 1.6; margin-bottom: .8rem; padding-left: 1.6em; position: relative; }
+  li::before { content: "▸"; color: var(--accent); position: absolute; left: 0; }
+  .accent { color: var(--accent); }
+  .green { color: var(--green); }
+  .kbd, code {
+    font-family: var(--mono);
+    background: #232735;
+    border-radius: 6px;
+    padding: .1em .45em;
+    font-size: .92em;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .terminal {
+    background: #0a0c10;
+    border: 1px solid #2a2f3d;
+    border-radius: 12px;
+    font-family: var(--mono);
+    font-size: clamp(.85rem, 1.5vw, 1.1rem);
+    line-height: 1.7;
+    padding: 1.2rem 1.4rem;
+    margin: 1.4rem 0;
+    max-width: 720px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.5);
+  }
+  .terminal .bar { display: flex; gap: 7px; margin-bottom: .9rem; }
+  .terminal .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .terminal .r { background: #ff5f57; } .terminal .y { background: #febc2e; } .terminal .g { background: #28c840; }
+  .terminal .prompt { color: var(--green); }
+  .terminal .cmd { color: var(--text); }
+  .terminal .out { color: var(--muted); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-top: 1.2rem;
+    max-height: 62vh;
+  }
+  .grid figure { text-align: center; }
+  .grid img {
+    width: 100%;
+    max-height: 52vh;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.45);
+  }
+  .grid figcaption { margin-top: .5rem; font-family: var(--mono); font-size: .78rem; color: var(--muted); }
+  .side { display: flex; gap: 4vw; align-items: center; }
+  .side .txt { flex: 1.2; }
+  .side .pic { flex: .8; text-align: center; }
+  .side .pic img { max-height: 70vh; max-width: 100%; border-radius: 12px; box-shadow: 0 12px 40px rgba(0,0,0,.5); }
+  .nav {
+    position: fixed; bottom: 18px; right: 24px;
+    color: var(--muted); font-size: .85rem; font-family: var(--mono);
+  }
+  .counter { position: fixed; bottom: 18px; left: 24px; color: var(--muted); font-size: .85rem; font-family: var(--mono); }
+  .tag {
+    display: inline-block; background: #232735; color: var(--accent);
+    font-family: var(--mono); font-size: .8rem; padding: .25em .8em;
+    border-radius: 999px; margin-bottom: 1.4rem; letter-spacing: .06em;
+  }
+  .warn { border-left: 4px solid var(--accent); padding: .9rem 1.2rem; background: var(--card); border-radius: 0 10px 10px 0; margin-top: 1.4rem; max-width: 640px; }
+  .warn p { font-size: clamp(.95rem, 1.6vw, 1.15rem); line-height: 1.5; }
+  @media (max-width: 800px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .side { flex-direction: column; }
+    .side .pic img { max-height: 40vh; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 1 TITLE -->
+<section class="slide active">
+  <span class="tag">TFM CREATIVE PIPELINE</span>
+  <h1>Kickstart Templates<br>with <span class="accent">Claude</span></h1>
+  <p class="big">Type one command. Claude writes the copy and builds the creative in Canva for you. No design work, no setup, no integrations.</p>
+</section>
+
+<!-- 2 WHAT -->
+<section class="slide">
+  <h2>One skill per template in the <span class="accent">Kickstart library</span></h2>
+  <p class="big">Every proven static template in the Canva Kickstart Creative library has a matching <code>/template</code> skill in Claude. These are the real templates:</p>
+  <div class="grid">
+    <figure><img src="img/read-x.png" alt="Read X template"><figcaption>/read-x-template</figcaption></figure>
+    <figure><img src="img/not-read.png" alt="Not read template"><figcaption>/not-read-template</figcaption></figure>
+    <figure><img src="img/confession.png" alt="Confession template"><figcaption>/confession-template</figcaption></figure>
+    <figure><img src="img/secret-expert.png" alt="Secret expert template"><figcaption>/secret-expert-template</figcaption></figure>
+  </div>
+</section>
+
+<!-- 3 MORE TEMPLATES -->
+<section class="slide">
+  <h2>...and more, 12 skills total</h2>
+  <div class="grid">
+    <figure><img src="img/x-but-for-y.png" alt="X but for Y template"><figcaption>/x-but-for-y-template</figcaption></figure>
+    <figure><img src="img/should-i.png" alt="Should I template"><figcaption>/should-i-template</figcaption></figure>
+    <figure><img src="img/because-you-read.png" alt="Because you read template"><figcaption>/because-you-read-template</figcaption></figure>
+    <figure><img src="img/they-were-impressed.png" alt="They were impressed template"><figcaption>/they-were-impressed-template</figcaption></figure>
+  </div>
+  <p class="big" style="margin-top:1rem">Also: <code>/if-you-template</code> <code>/please-stop-template</code> <code>/speaking-directly-to-you-template</code> <code>/wish-i-knew-template</code></p>
+</section>
+
+<!-- 4 SETUP -->
+<section class="slide">
+  <h2><span class="step">One-time setup</span> (2 minutes, once, ever)</h2>
+  <ul>
+    <li>Open Claude, go to <span class="accent">Settings, Connectors</span></li>
+    <li>Connect <span class="accent">Canva</span>, log in with the <span class="green">TOOLS account</span></li>
+  </ul>
+  <div class="warn">
+    <p><strong>Must be the TOOLS account.</strong> Master templates live on the shared tools login. Connecting your personal Canva account will make the build fail.</p>
+  </div>
+</section>
+
+<!-- 5 STEP 1 -->
+<section class="slide">
+  <h2><span class="step">Step 1.</span> Type the command</h2>
+  <div class="terminal">
+    <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+    <div><span class="prompt">&gt;</span> <span class="cmd">/read-x-template workweek</span></div>
+  </div>
+  <p class="big">Pick the template, add the client name. That is the whole command.</p>
+</section>
+
+<!-- 6 STEP 1B -->
+<section class="slide">
+  <h2><span class="step">Step 1.</span> Answer 3 quick questions</h2>
+  <div class="terminal">
+    <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+    <div class="out">Before I start:</div>
+    <div class="out">1. Is your Canva connector on the TOOLS account?</div>
+    <div class="out">2. How many copy variations? (default 5)</div>
+    <div class="out">3. Approval doc: Notion page, Google Sheet, or none?</div>
+    <div style="margin-top:.6rem"><span class="prompt">&gt;</span> <span class="cmd">yes, 5, none</span></div>
+  </div>
+  <p class="big">Claude asks these once, all in one message. Answer and let it run.</p>
+</section>
+
+<!-- 7 STEP 2 -->
+<section class="slide">
+  <div class="side">
+    <div class="txt">
+      <h2><span class="step">Step 2.</span> Claude builds everything</h2>
+      <ul>
+        <li>Detects the next <span class="accent">DCT number</span> automatically</li>
+        <li>Writes the copy variations in the client's voice</li>
+        <li>Builds the Canva file, <span class="accent">one variation per page</span></li>
+        <li>Creates the Drive folder</li>
+        <li>Creates the Notion concept page and designer brief</li>
+      </ul>
+      <p class="big" style="margin-top:1.2rem">Naming is handled for you: <code>DCT_[###]_[CLIENT]_Read X</code></p>
+    </div>
+    <div class="pic"><img src="img/read-x.png" alt="Read X template built in Canva"></div>
+  </div>
+</section>
+
+<!-- 8 STEP 3 -->
+<section class="slide">
+  <h2><span class="step">Step 3.</span> You review in Canva</h2>
+  <ul>
+    <li>Add the <span class="accent">background image</span> and <span class="accent">client logo</span> (your part, always)</li>
+    <li>Check typos, spacing, alignment on every page</li>
+    <li>No em dashes, clean line breaks, on-brand voice</li>
+    <li>Delete weak variations, keep the strong ones</li>
+  </ul>
+  <div class="warn">
+    <p>Claude does the structure and the words. <strong>You do taste and brand.</strong> Nothing ships without your eyes on it.</p>
+  </div>
+</section>
+
+<!-- 9 STEP 4 -->
+<section class="slide">
+  <h2><span class="step">Step 4.</span> Approve, done</h2>
+  <div class="terminal">
+    <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+    <div><span class="prompt">&gt;</span> <span class="cmd">approved, export</span></div>
+    <div class="out" style="margin-top:.6rem">Exporting 5 pages to Drive folder DCT_042...</div>
+    <div class="green" style="margin-top:.3rem">Done. Assets ready for launch.</div>
+  </div>
+  <p class="big">Tell Claude it is approved. Final assets land in the Drive folder, ready for the ads manager.</p>
+</section>
+
+<!-- 10 RULES -->
+<section class="slide">
+  <h2>Ground rules</h2>
+  <ul>
+    <li><span class="accent">Statics and simple iterations only.</span> UGC, video, complex concepts still go to designers</li>
+    <li>One shared DCT number per concept; multi-newsletter clients get one Canva file per newsletter</li>
+    <li>Canva connector stays on the <span class="green">TOOLS account</span>, always</li>
+    <li>Background image and logo are always yours to add</li>
+  </ul>
+</section>
+
+<!-- 11 EXERCISE -->
+<section class="slide">
+  <h2>Now you. <span class="accent">Live exercise</span></h2>
+  <ul>
+    <li>Open your Claude, confirm Canva connector is on TOOLS</li>
+    <li>Pick any template skill and one of your clients</li>
+    <li>Run it: <code>/should-i-template [your client]</code></li>
+    <li>We review the results together in 10 minutes</li>
+  </ul>
+  <p class="big" style="margin-top:1.4rem">Goal: everyone leaves with one real creative built today.</p>
+</section>
+
+<div class="counter" id="counter">1 / 11</div>
+<div class="nav">← → or click to advance</div>
+
+<script>
+  const slides = document.querySelectorAll(".slide");
+  let i = 0;
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle("active", k === i));
+    document.getElementById("counter").textContent = (i + 1) + " / " + slides.length;
+  }
+  document.addEventListener("keydown", e => {
+    if (["ArrowRight", " ", "PageDown"].includes(e.key)) show(i + 1);
+    if (["ArrowLeft", "PageUp"].includes(e.key)) show(i - 1);
+    if (e.key === "Home") show(0);
+    if (e.key === "End") show(slides.length - 1);
+  });
+  document.addEventListener("click", e => {
+    if (e.clientX > window.innerWidth * .25) show(i + 1); else show(i - 1);
+  });
+</script>
+</body>
+</html>
