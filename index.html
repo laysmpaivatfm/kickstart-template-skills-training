@@ -160,6 +160,22 @@
   .check .row p span.sub { display: block; color: var(--muted); font-size: .9em; margin-top: 2px; }
   a { color: var(--brand); text-decoration: none; border-bottom: 1px solid rgba(124,92,255,.35); }
 
+  /* ---------- your turn band ---------- */
+  .turn {
+    background: #10331a; color: #d8f3de; border-radius: var(--radius);
+    padding: 13px 18px; display: grid; gap: 6px; max-width: 900px;
+    box-shadow: 0 6px 20px rgba(16,51,26,.22);
+  }
+  .turn .hd { display: flex; align-items: center; gap: 10px; }
+  .turn .hd .lbl {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+    background: #8fe0a2; color: #10331a; padding: 3px 10px; border-radius: 999px; font-weight: 700;
+  }
+  .turn .hd .time { font-family: var(--mono); font-size: 11px; opacity: .7; }
+  .turn p { font-size: clamp(.92rem, 1.4vw, 1.08rem); line-height: 1.5; }
+  .turn code { background: #1d4d2b; color: #bff0cb; }
+  .turn strong { color: #fff; }
+
   .foot { position: fixed; bottom: 14px; right: 24px; color: var(--muted); font-size: 11px; font-family: var(--mono); }
 
   /* ---------- doc view (press A) ---------- */
@@ -189,7 +205,7 @@
     <div class="deck-name">Creative training, Thursday team meeting</div>
   </div>
   <div class="head-right">
-    <span id="counter">1 / 17</span>
+    <span id="counter">1 / 16</span>
     <span class="progress"><i id="bar"></i></span>
   </div>
 </header>
@@ -200,57 +216,56 @@
 <section class="slide active">
   <span class="tag">TFM Creative Pipeline</span>
   <h1>Kickstart Templates<br>with <span class="accent">Claude</span></h1>
-  <p class="lede">Type one command. Claude writes the copy and builds the creative in Canva. You bring the research, the judgement, and the brand.</p>
-  <div class="cols" style="max-width:860px; margin-top:.6rem">
-    <div class="card"><span class="chip mono">45 min</span><p>Live walkthrough plus a real build by everyone in the room.</p></div>
-    <div class="card"><span class="chip ok">Setup done before</span><p>Nobody spends meeting time installing things. See slide 3.</p></div>
+  <p class="lede">Type one command. Claude writes the first draft and builds the creative in Canva. You bring the research, the judgement, and the brand.</p>
+  <div class="cols" style="max-width:900px; margin-top:.6rem">
+    <div class="card"><span class="chip ok">You build as we go</span><p>I run each step, then you run the same step on your own client before we move on.</p></div>
+    <div class="card"><span class="chip mono">Outcome</span><p>You leave with a finished set of assets in Drive, not notes about how to do it later.</p></div>
   </div>
 </section>
 
-<!-- 2 AGENDA -->
+<!-- 2 HOW THIS RUNS -->
 <section class="slide">
-  <h2>What we cover, and what we do <span class="accent">not</span></h2>
+  <h2>How this session runs</h2>
   <div class="cols">
     <div class="panel">
-      <h3 style="margin-bottom:10px"><span class="chip">In scope</span></h3>
+      <h3 style="margin-bottom:10px"><span class="chip">Format</span></h3>
       <ul>
-        <li>All 12 <code>/template</code> skills, what each one is for</li>
-        <li>The 4 step run: command, review, approve, export</li>
-        <li>Copy review: what a GM has to catch before it ships</li>
-        <li>Feeding Claude real research so the copy is not generic</li>
-        <li>Live build, one real creative each</li>
+        <li>I demo one step, you do the same step on your client</li>
+        <li>We do not move on until everyone has finished that step</li>
+        <li>Questions happen at the step they belong to, not saved to the end</li>
+        <li>By the last step your assets are exported and in Drive</li>
       </ul>
     </div>
     <div class="panel">
       <h3 style="margin-bottom:10px"><span class="chip warnc">Out of scope</span></h3>
       <ul>
-        <li>Installing plugins and connectors, that is homework</li>
+        <li>Installing plugins and connectors, that is done before Wednesday</li>
         <li>UGC, video, and complex custom concepts, still designers</li>
-        <li>Full copywriting course, we hit the two sections that matter most</li>
+        <li>Full copywriting course, we hit the parts that change the output</li>
         <li>Media buying and launch decisions</li>
       </ul>
-      <p class="big" style="margin-top:12px">If setup is not done beforehand we lose half the session to logins.</p>
     </div>
   </div>
+  <div class="warn risk"><p>If your setup is not working when we start, you will watch instead of build. That is why confirmation closes Wednesday.</p></div>
 </section>
 
 <!-- 3 PREREQS -->
 <section class="slide">
-  <span class="tag">Do this before Thursday</span>
-  <h2>Four things, or you cannot follow along</h2>
+  <span class="tag">Confirm to me by Wednesday</span>
+  <h2>Four things, then tell me you are verified</h2>
   <div class="cols">
     <div class="panel check">
       <div class="row"><div class="box">1</div><p><span class="strong-ink">Canva connector on the TOOLS account</span><span class="sub">Claude, Settings, Connectors, Canva. Log in with tools@thefeedmedia.com, not your personal Canva.</span></p></div>
       <div class="row"><div class="box">2</div><p><span class="strong-ink">tfm-creative plugin installed</span><span class="sub">Gives you the 12 <code>/template</code> skills. Step by step: <a href="https://app.notion.com/p/readthefeed/Start-Here-34ff4a126e06811e8b98cdaa754c249a">Notion, Start Here</a></span></p></div>
-      <div class="row"><div class="box">3</div><p><span class="strong-ink">Parker copywriting training done</span><span class="sub">If you have not done Parker's copywriting training yet, do it before Thursday. I am tracking who is still outstanding across both pods.</span></p></div>
-      <div class="row"><div class="box">4</div><p><span class="strong-ink">Pick one client and one angle to build</span><span class="sub">Bring a client you actually run, and one thing you want to say about them.</span></p></div>
+      <div class="row"><div class="box">3</div><p><span class="strong-ink">Parker copywriting training done</span><span class="sub">If you have not done it yet, do it before Thursday. I am tracking who is still outstanding across both pods.</span></p></div>
+      <div class="row"><div class="box">4</div><p><span class="strong-ink">A client and an angle picked</span><span class="sub">Bring a client you actually run, your research for it, and one thing you want to say about them.</span></p></div>
     </div>
     <div style="display:grid; gap:14px">
       <div class="warn risk">
-        <p><strong>Test it before the meeting.</strong> Open Claude and run <code>/read-x-template [any client]</code>. If it asks the setup questions, you are ready. If the skill does not exist, your plugin is not installed.</p>
+        <p><strong>Verify it, do not assume it.</strong> Open Claude and run <code>/read-x-template [any client]</code>. If it asks the setup questions, you are verified. If the skill does not exist, your plugin is not installed.</p>
       </div>
-      <div class="warn">
-        <p>Blocked on any of the four? Message me before Wednesday end of day, not during the training.</p>
+      <div class="warn ok">
+        <p><strong>Then reply to me in the thread with "verified" by Wednesday end of day.</strong> I am collecting a yes from every GM individually. No reply means I chase you Wednesday night, and nobody wants that.</p>
       </div>
     </div>
   </div>
@@ -281,111 +296,31 @@
     <figure class="tpl"><img src="img/speaking-directly-to-you.png" alt="Speaking Directly To You template" loading="eager"><figcaption>/speaking-directly-to-you-template</figcaption></figure>
     <figure class="tpl"><img src="img/wish-i-knew.png" alt="Wish I Knew template" loading="eager"><figcaption>/wish-i-knew-template</figcaption></figure>
   </div>
-  <p class="big">These are library examples. What Claude hands you is the same layout with fresh copy and no logo, so the background image and the logo are always yours to place.</p>
-</section>
-
-<!-- 6 STEP 1 -->
-<section class="slide">
-  <h2><span class="step">Step 1.</span> Type the command</h2>
-  <div class="terminal">
-    <div class="bar"><span class="dt r"></span><span class="dt y"></span><span class="dt g"></span></div>
-    <div><span class="prompt">&gt;</span> <span class="cmd">/read-x-template workweek</span></div>
-  </div>
-  <p class="lede">Template name, then client name. That is the whole command.</p>
-  <div class="cols-3" style="max-width:960px">
-    <div class="card"><span class="chip mono">template</span><p>Which proven format you are building in.</p></div>
-    <div class="card"><span class="chip mono">client</span><p>Pulls the client's voice, offer, and audience.</p></div>
-    <div class="card"><span class="chip mono">nothing else</span><p>DCT number, folders, and naming are automatic.</p></div>
+  <div class="turn">
+    <div class="hd"><span class="lbl">Your turn</span><span class="time">2 min</span></div>
+    <p>Open the Kickstart library, pick the one template that fits the angle you brought. Say the template name and the client out loud so we know what everyone is building.</p>
   </div>
 </section>
 
-<!-- 7 STEP 1B -->
+<!-- 6 CUSTOMER IS YOUR COPYWRITER -->
 <section class="slide">
-  <h2><span class="step">Step 1.</span> Answer three questions</h2>
-  <div class="terminal">
-    <div class="bar"><span class="dt r"></span><span class="dt y"></span><span class="dt g"></span></div>
-    <div class="out">Before I start:</div>
-    <div class="out">1. Is your Canva connector on the TOOLS account?</div>
-    <div class="out">2. How many copy variations? (default 5)</div>
-    <div class="out">3. Approval doc: Notion page, Google Sheet, or none?</div>
-    <div style="margin-top:.6rem"><span class="prompt">&gt;</span> <span class="cmd">yes, 5, notion</span></div>
-  </div>
-  <p class="lede">Claude asks these once, in one message. Answer and let it run.</p>
-</section>
-
-<!-- 8 STEP 2 -->
-<section class="slide">
-  <div class="side">
-    <div class="txt">
-      <h2><span class="step">Step 2.</span> Claude builds everything</h2>
-      <ul>
-        <li>Detects the next <span class="accent">DCT number</span> automatically</li>
-        <li>Writes the copy variations in the client's voice</li>
-        <li>Builds the Canva file, <span class="accent">one variation per page</span></li>
-        <li>Creates the Drive folder</li>
-        <li>Creates the Notion concept page and designer brief</li>
-      </ul>
-      <p class="big">Naming is handled for you: <code>DCT_[###]_[CLIENT]_Read X</code></p>
-      <div class="warn ok"><p>What you get back is a <strong>draft</strong>, not a finished ad. The next two slides are the part that decides whether it performs.</p></div>
-    </div>
-    <figure class="pic"><img src="img/read-x.png" alt="Read X template built in Canva"><figcaption>one page per variation</figcaption></figure>
-  </div>
-</section>
-
-<!-- 9 STEP 3 -->
-<section class="slide">
-  <h2><span class="step">Step 3.</span> You review in Canva</h2>
-  <div class="cols">
-    <div class="panel">
-      <h3 style="margin-bottom:10px"><span class="chip info">Craft</span></h3>
-      <ul>
-        <li>Add the <span class="accent">background image</span> and <span class="accent">client logo</span></li>
-        <li>Typos, spacing, alignment, on every page</li>
-        <li>No em dashes, clean line breaks, no orphan words</li>
-        <li>Delete weak variations, keep the strong ones</li>
-      </ul>
-    </div>
-    <div class="panel">
-      <h3 style="margin-bottom:10px"><span class="chip risk">Substance</span></h3>
-      <ul>
-        <li>Would the actual reader recognise themselves in this?</li>
-        <li>Is there one specific, concrete detail, not a category?</li>
-        <li>Does it name a feeling, or just describe a product?</li>
-        <li>Is the claim true and defensible for this client?</li>
-      </ul>
-    </div>
-  </div>
-  <div class="warn"><p>Claude does structure and words. <strong>You do research, taste, and brand.</strong> Nothing ships without a GM's eyes on it.</p></div>
-</section>
-
-<!-- 10 STEP 4 -->
-<section class="slide">
-  <h2><span class="step">Step 4.</span> Approve, done</h2>
-  <div class="terminal">
-    <div class="bar"><span class="dt r"></span><span class="dt y"></span><span class="dt g"></span></div>
-    <div><span class="prompt">&gt;</span> <span class="cmd">approved, export</span></div>
-    <div class="out" style="margin-top:.6rem">Exporting 5 pages to Drive folder DCT_042...</div>
-    <div class="good" style="margin-top:.3rem">Done. Assets ready for launch.</div>
-  </div>
-  <p class="lede">Final assets land in the Drive folder, ready for the ads manager. Concept page in Notion is already linked.</p>
-</section>
-
-<!-- 11 CUSTOMER IS YOUR COPYWRITER -->
-<section class="slide">
-  <span class="tag">Copywriting, section 1</span>
+  <span class="tag">Before you generate anything</span>
   <h2>Your customer is your copywriter</h2>
-  <p class="lede">This is where GM copy most often falls apart, and the tool makes it easier to skip. Claude can only write from what you gave it.</p>
+  <p class="lede">Claude can only write from what you gave it. This is where GM copy most often falls apart, and the tool makes it easy to skip.</p>
   <div class="cols-3">
     <div class="card"><span class="chip risk">Thin input</span><p class="title">"Write 5 Read X ads for Workweek"</p><p>Claude invents a plausible reader. You get copy that could run for any newsletter in the category.</p></div>
     <div class="card"><span class="chip ok">Real input</span><p class="title">Reviews, replies, subreddits, churn reasons, sales calls</p><p>Claude writes in the reader's own words, because you handed it the reader's own words.</p></div>
-    <div class="card"><span class="chip info">Where to get it</span><p><code>/client-research</code>, <code>/competitor-research</code>, reader replies, review mining, the client's own onboarding survey.</p></div>
+    <div class="card"><span class="chip info">Where to get it</span><p><code>/client-research</code>, <code>/competitor-research</code>, reader replies, review mining, the client's onboarding survey.</p></div>
   </div>
-  <div class="warn risk"><p><strong>Rule for Thursday:</strong> if you cannot quote one real line from a real reader, you are not ready to review the copy. Do the research first, then run the skill.</p></div>
+  <div class="turn">
+    <div class="hd"><span class="lbl">Your turn</span><span class="time">3 min</span></div>
+    <p>Find <strong>one real line from a real reader</strong> of your client, and paste it in the chat. If you cannot find one, you are not ready to review the copy, so use this time to go get it.</p>
+  </div>
 </section>
 
-<!-- 12 EMOTIONAL LANGUAGE -->
+<!-- 7 EMOTIONAL LANGUAGE -->
 <section class="slide">
-  <span class="tag">Copywriting, section 2</span>
+  <span class="tag">The review skill you need most</span>
   <h2>Write emotional language, not descriptive language</h2>
   <div class="cols">
     <div class="panel">
@@ -407,13 +342,13 @@
       <p class="big" style="margin-top:10px">Names the feeling and the moment. Describes the reader.</p>
     </div>
   </div>
-  <div class="warn"><p>Fastest fix in review: for every line, ask <strong>"what does this person feel right before they click?"</strong> If the line does not answer that, rewrite it.</p></div>
+  <div class="warn"><p>Fastest fix in review: for every line ask <strong>"what does this person feel right before they click?"</strong> If the line does not answer that, rewrite it.</p></div>
 </section>
 
-<!-- 13 FAILURE MODES -->
+<!-- 8 FAILURE MODES -->
 <section class="slide">
   <h2>Where GM copy actually goes wrong</h2>
-  <p class="big">Beyond research depth and emotional language, these are the recurring ones. Each is a specific check in review, not a vibe.</p>
+  <p class="big">These are the recurring ones. Each is a specific check in review, not a vibe.</p>
   <div class="cols-3">
     <div class="card"><span class="chip risk">Angle recycling</span><p>Same three angles rotated across every client. New template, same idea. Change the angle, not just the layout.</p></div>
     <div class="card"><span class="chip risk">No proof</span><p>A claim with nothing behind it. Add the number, the name, the timeframe, or cut the claim.</p></div>
@@ -424,39 +359,139 @@
   </div>
 </section>
 
-<!-- 14 PARKER DOCS -->
+<!-- 9 TWO KINDS OF CONTEXT -->
+<section class="slide">
+  <h2>Claude needs <span class="accent">two</span> kinds of context</h2>
+  <p class="lede">These do different jobs. Load both, keep them separate, and the first draft gets dramatically better.</p>
+  <div class="cols">
+    <div class="panel">
+      <h3 style="margin-bottom:10px"><span class="chip info">Skill context: how to write</span></h3>
+      <ul>
+        <li><span class="strong-ink">Parker's copywriting docs</span></li>
+        <li>Generalized direct response craft, not client specific</li>
+        <li>Load it once, it applies to every client you run</li>
+        <li>This is the standard the first draft gets held to</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3 style="margin-bottom:10px"><span class="chip">Brand context: who we are writing to</span></h3>
+      <ul>
+        <li><span class="strong-ink">Client research doc, ICP, offer, voice</span></li>
+        <li>Plus the real reader language you just pulled</li>
+        <li>One per client, and it changes as you learn more</li>
+        <li>This is what stops the copy being generic</li>
+      </ul>
+    </div>
+  </div>
+  <div class="warn risk"><p><strong>To be clear:</strong> Parker's docs stay generalized copywriting instruction. We are not using them to generate a client specific doc. Craft comes from Parker, the client comes from your research.</p></div>
+  <div class="turn">
+    <div class="hd"><span class="lbl">Your turn</span><span class="time">4 min</span></div>
+    <p>Load both into your Claude project now: Parker's docs, then your client research and the reader line you found.</p>
+  </div>
+</section>
+
+<!-- 10 STEP 1 -->
+<section class="slide">
+  <h2><span class="step">Step 1.</span> Type the command</h2>
+  <div class="terminal">
+    <div class="bar"><span class="dt r"></span><span class="dt y"></span><span class="dt g"></span></div>
+    <div><span class="prompt">&gt;</span> <span class="cmd">/read-x-template workweek</span></div>
+  </div>
+  <p class="lede">Template name, then client name. That is the whole command. DCT number, folders, and naming are automatic.</p>
+  <div class="turn">
+    <div class="hd"><span class="lbl">Your turn</span><span class="time">2 min</span></div>
+    <p>Run your template on your client. Do not answer the questions yet, we do that together on the next slide.</p>
+  </div>
+</section>
+
+<!-- 11 STEP 1B -->
+<section class="slide">
+  <h2><span class="step">Step 1.</span> Answer three questions</h2>
+  <div class="terminal">
+    <div class="bar"><span class="dt r"></span><span class="dt y"></span><span class="dt g"></span></div>
+    <div class="out">Before I start:</div>
+    <div class="out">1. Is your Canva connector on the TOOLS account?</div>
+    <div class="out">2. How many copy variations? (default 5)</div>
+    <div class="out">3. Approval doc: Notion page, Google Sheet, or none?</div>
+    <div style="margin-top:.6rem"><span class="prompt">&gt;</span> <span class="cmd">yes, 5, notion</span></div>
+  </div>
+  <p class="lede">Claude asks these once, in one message.</p>
+  <div class="turn">
+    <div class="hd"><span class="lbl">Your turn</span><span class="time">2 min</span></div>
+    <p>Answer all three and let it run. Shout if your connector answer is anything other than TOOLS, we fix it now rather than after the build fails.</p>
+  </div>
+</section>
+
+<!-- 12 STEP 2 -->
 <section class="slide">
   <div class="side">
     <div class="txt">
-      <h2>Use the <span class="accent">Parker docs</span> inside Claude</h2>
-      <p class="lede">Parker's draft copy has historically been the best we have. Those docs are the reference standard, so give them to Claude instead of hoping it guesses the standard.</p>
+      <h2><span class="step">Step 2.</span> Claude builds everything</h2>
       <ul>
-        <li>Upload the Parker training docs into your Claude project once</li>
-        <li>Use them to build the client brief before you run any template skill</li>
-        <li>When you review a variation, compare it against Parker's drafts, not against your own first instinct</li>
-        <li>Nathan's copywriting deck, pages 77 to 94, walks through exactly this flow</li>
+        <li>Detects the next <span class="accent">DCT number</span> automatically</li>
+        <li>Writes the copy variations in the client's voice</li>
+        <li>Builds the Canva file, <span class="accent">one variation per page</span></li>
+        <li>Creates the Drive folder</li>
+        <li>Creates the Notion concept page and designer brief</li>
       </ul>
-      <div class="warn ok"><p><strong>Thursday:</strong> we do this together, live. Have the Parker docs on hand.</p></div>
-    </div>
-    <div class="pic">
-      <div class="panel" style="width:100%">
-        <h3 style="margin-bottom:10px"><span class="chip info">Order of operations</span></h3>
-        <ul style="gap:.4rem">
-          <li>Research the reader</li>
-          <li>Brief, using Parker's docs as the model</li>
-          <li>Run the <code>/template</code> skill</li>
-          <li>Review copy, then craft</li>
-          <li>Approve and export</li>
-        </ul>
-        <p class="big" style="margin-top:10px">Skipping straight to step 3 is what produces copy you have to fix twice.</p>
+      <p class="big">Naming is handled for you: <code>DCT_[###]_[CLIENT]_Read X</code></p>
+      <div class="turn">
+        <div class="hd"><span class="lbl">Your turn</span><span class="time">5 min</span></div>
+        <p>Watch yours build, then <strong>paste your Canva link in the chat</strong>. If anything errored, say so now, that is the most useful thing that can happen in this room.</p>
       </div>
     </div>
+    <figure class="pic"><img src="img/read-x.png" alt="Read X template built in Canva"><figcaption>one page per variation</figcaption></figure>
   </div>
+</section>
+
+<!-- 13 STEP 3 -->
+<section class="slide">
+  <h2><span class="step">Step 3.</span> You review in Canva</h2>
+  <div class="cols">
+    <div class="panel">
+      <h3 style="margin-bottom:10px"><span class="chip risk">Substance, do this first</span></h3>
+      <ul>
+        <li>Would the actual reader recognise themselves in this?</li>
+        <li>One specific, concrete detail, not a category?</li>
+        <li>Does it name a feeling, or just describe a product?</li>
+        <li>Is the claim true and defensible for this client?</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3 style="margin-bottom:10px"><span class="chip info">Craft, do this second</span></h3>
+      <ul>
+        <li>Add the <span class="accent">background image</span> and <span class="accent">client logo</span></li>
+        <li>Typos, spacing, alignment, on every page</li>
+        <li>No em dashes, clean line breaks, no orphan words</li>
+        <li>Delete weak variations, keep the strong ones</li>
+      </ul>
+    </div>
+  </div>
+  <div class="turn">
+    <div class="hd"><span class="lbl">Your turn</span><span class="time">10 min</span></div>
+    <p>Work both checklists on your file. <strong>Rewrite at least one line into emotional language</strong>, add the logo and background, and delete the variations that do not earn their page.</p>
+  </div>
+</section>
+
+<!-- 14 STEP 4 -->
+<section class="slide">
+  <h2><span class="step">Step 4.</span> Approve and export</h2>
+  <div class="terminal">
+    <div class="bar"><span class="dt r"></span><span class="dt y"></span><span class="dt g"></span></div>
+    <div><span class="prompt">&gt;</span> <span class="cmd">approved, export</span></div>
+    <div class="out" style="margin-top:.6rem">Exporting 5 pages to Drive folder DCT_042...</div>
+    <div class="good" style="margin-top:.3rem">Done. Assets ready for launch.</div>
+  </div>
+  <div class="turn">
+    <div class="hd"><span class="lbl">Your turn</span><span class="time">5 min</span></div>
+    <p>Export yours and <strong>paste the Drive folder link in the chat</strong>. When every GM has pasted a link, the training is done and everyone leaves with a finished set of assets.</p>
+  </div>
+  <p class="big">Then tell us: which variation you kept, the line you rewrote, and anything Claude got wrong so I can fix the skill.</p>
 </section>
 
 <!-- 15 GROUND RULES -->
 <section class="slide">
-  <h2>Ground rules</h2>
+  <h2>Ground rules from here</h2>
   <div class="cols">
     <div class="panel">
       <ul>
@@ -470,46 +505,20 @@
       <ul>
         <li>A GM approves every variation before export. No exceptions</li>
         <li>Research before generation, never the other way around</li>
-        <li>Compliance sensitive clients get a second read</li>
+        <li>Parker's docs loaded for craft, client research loaded for the client</li>
         <li>If the copy is generic, the input was generic. Fix the input</li>
       </ul>
     </div>
   </div>
 </section>
 
-<!-- 16 EXERCISE -->
-<section class="slide">
-  <h2>Now you. <span class="accent">Live exercise</span></h2>
-  <div class="cols">
-    <div class="panel">
-      <ul>
-        <li>Confirm your Canva connector is on TOOLS</li>
-        <li>Open the research you brought for your client</li>
-        <li>Run it: <code>/should-i-template [your client]</code></li>
-        <li>Review with the two checklists: substance first, craft second</li>
-        <li>Rewrite at least one line into emotional language</li>
-      </ul>
-      <p class="big" style="margin-top:12px">Goal: everyone leaves with one real creative built and reviewed today.</p>
-    </div>
-    <div class="panel">
-      <h3 style="margin-bottom:10px"><span class="chip">We review together</span></h3>
-      <ul>
-        <li>Which variation you kept, and why</li>
-        <li>The one line you rewrote</li>
-        <li>What Claude got wrong, so we can fix the skill</li>
-      </ul>
-      <p class="big" style="margin-top:12px">Broken output is useful. Bring it to the group instead of quietly working around it.</p>
-    </div>
-  </div>
-</section>
-
-<!-- 17 AFTER -->
+<!-- 16 AFTER -->
 <section class="slide">
   <span class="tag">After Thursday</span>
   <h2>What good looks like in two weeks</h2>
   <div class="cols-3">
     <div class="card"><span class="chip ok">Speed</span><p>Statics and iterations built by GMs the same day they are briefed, without a designer queue.</p></div>
-    <div class="card"><span class="chip info">Quality</span><p>Copy grounded in real reader language, reviewed against Parker's standard, not shipped raw.</p></div>
+    <div class="card"><span class="chip info">Quality</span><p>Copy grounded in real reader language and held to Parker's standard, not shipped raw.</p></div>
     <div class="card"><span class="chip">Designers</span><p>Freed up for UGC, video, and the complex concepts that actually need them.</p></div>
   </div>
   <div class="warn"><p>Send me the skill gaps and the broken outputs. If a template is missing or a skill misbehaves, tell me, that is how I make the library better.</p></div>
